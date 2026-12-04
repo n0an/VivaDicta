@@ -611,6 +611,20 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
                 supportManyLanguages: true,
                 supportedLanguages: allLanguages
             ),
+            // Listed after Scribe v2 so v2, the one that streams, stays the
+            // provider's first entry. Upload only: the realtime socket is still
+            // keyed to `elevenLabsRealtimeModel`.
+            CloudModel(
+                name: "scribe_v3",
+                displayName: "Scribe v3",
+                description: "ElevenLabs' most accurate model for recorded audio, with 27% fewer word errors than Scribe v2 and better speaker labels. Transcribes after you stop recording; pick Scribe v2 to transcribe while you speak.",
+                provider: .elevenLabs,
+                speed: 0.75,
+                accuracy: 1.0,
+                cost: 0.95,  // Placeholder - carried over from Scribe v2
+                supportManyLanguages: true,
+                supportedLanguages: allLanguages
+            ),
 
             // Gemini Models
             CloudModel(
