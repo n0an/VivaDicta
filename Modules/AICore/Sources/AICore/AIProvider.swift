@@ -405,7 +405,7 @@ public enum AIProvider: String, CaseIterable, Identifiable, Codable, Sendable {
         case .minimax:
             return "MiniMax-M3"
         case .elevenLabs:
-            return "scribe_v2"
+            return "scribe_v3"
         case .deepgram:
             return "whisper-1"
         case .mistral:

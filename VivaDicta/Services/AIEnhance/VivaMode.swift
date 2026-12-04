@@ -232,7 +232,7 @@ struct VivaMode: Identifiable, Hashable, Codable {
             default:
                 return modelID
             }
-        case .soniox:
+        case .soniox, .elevenLabs:
             // Soniox replaces a whole generation at once. Rewrite on decode so a
             // mode saved with the realtime slug keeps streaming, and so the mode
             // editor - which resets a selection it can't find in the catalog to

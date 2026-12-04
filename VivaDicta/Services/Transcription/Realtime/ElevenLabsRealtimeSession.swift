@@ -10,9 +10,8 @@ import os
 
 /// Drives one dictation over ElevenLabs Scribe's realtime WebSocket.
 ///
-/// The socket takes `scribe_v2_realtime` while the upload path takes `scribe_v2`
-/// - the same model, a different slug per transport - so `asyncEquivalent(of:)`
-/// leaves the user's selection alone and only this session substitutes.
+/// The socket takes `scribe_v3_live`; `asyncEquivalent(of:)` maps it to
+/// `scribe_v3` for recorded files and upload fallback.
 ///
 /// Audio goes up base64-encoded inside JSON rather than as binary frames, which
 /// is ElevenLabs-specific and costs a third more bytes than the raw PCM.
@@ -61,7 +60,7 @@ actor ElevenLabsRealtimeSession: RealtimeDictationSession {
 
         var components = URLComponents(string: "wss://api.elevenlabs.io/v1/speech-to-text/realtime")!
         var queryItems: [URLQueryItem] = [
-            URLQueryItem(name: "model_id", value: "scribe_v2_realtime"),
+            URLQueryItem(name: "model_id", value: TranscriptionModelProvider.elevenLabsRealtimeModel),
             URLQueryItem(name: "audio_format", value: "pcm_16000"),
             URLQueryItem(name: "commit_strategy", value: "vad")
         ]
