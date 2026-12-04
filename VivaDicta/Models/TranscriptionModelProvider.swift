@@ -134,10 +134,9 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
     /// `nonisolated` so the realtime session - an actor - can read them.
     nonisolated static let deepgramNovaRealtimeModels: Set<String> = ["nova-3", "nova-3-medical"]
 
-    /// ElevenLabs Scribe. The socket wants `scribe_v2_realtime` while the upload
-    /// path wants `scribe_v2`; the realtime session substitutes internally, so
-    /// only the batch slug is ever stored in a mode.
-    nonisolated static let elevenLabsRealtimeModel = "scribe_v2"
+    /// Scribe v3 Live uses the socket; recorded files and socket failures use v3.
+    nonisolated static let elevenLabsRealtimeModel = "scribe_v3_live"
+    nonisolated static let elevenLabsBatchModel = "scribe_v3"
 
     /// Mistral's Voxtral Realtime. Realtime-only - the batch endpoint rejects
     /// the slug, so an upload falls back to `voxtral-mini-latest`.
@@ -187,6 +186,7 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
     /// upload path runs - the keyboard flow, and the fallback after a dropped
     /// socket. Everything else passes through untouched.
     static func asyncEquivalent(of modelName: String) -> String {
+        if modelName == elevenLabsRealtimeModel { return elevenLabsBatchModel }
         if isDeepgramFluxModel(modelName) { return deepgramBatchModel }
         if modelName == mistralRealtimeModel { return mistralBatchModel }
         if modelName == cartesiaRealtimeModel { return cartesiaBatchModel }
@@ -250,7 +250,11 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
         "stt-rt-v4": "stt-rt-v6",
         "stt-async-v5": "stt-async-v6",  // Soniox replaced v5 on 2026-11-03, removes it on 2026-12-15
         "stt-rt-v5": "stt-rt-v6",
-        "scribe_v1": "scribe_v2",  // ElevenLabs removed Scribe v1 on 2026-07-09
+        // The old Scribe selection streamed; preserve that behavior on upgrade.
+        "scribe_v1": "scribe_v3_live",
+        "scribe_v1_experimental": "scribe_v3_live",
+        "scribe_v2": "scribe_v3_live",
+        "scribe_v2_realtime": "scribe_v3_live",
         "universal-3-pro": "universal-3-5-pro"  // AssemblyAI dropped it from the speech_models enum
     ]
 
@@ -264,7 +268,7 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
         case .mistral: "voxtral-mini-latest"
         case .gemini: "gemini-3.8-flash"
         case .deepgram: "nova-3"
-        case .elevenLabs: "scribe_v2"
+        case .elevenLabs: Self.elevenLabsBatchModel
         case .openAI: "gpt-transcribe"
         case .soniox: Self.sonioxAsyncModel
         case .gladia: "solaria-1"
@@ -601,27 +605,24 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
             ),
 
             CloudModel(
-                name: "scribe_v2",
-                displayName: "Scribe v2",
-                description: "Enhanced accuracy model supporting 92+ languages with improved accent handling. Free tier: ~150 mins/month",
+                name: "scribe_v3",
+                displayName: "Scribe v3",
+                description: "ElevenLabs' most accurate model for recorded audio, with improved speaker labels and support for 90+ languages. Transcribes after you stop recording.",
                 provider: .elevenLabs,
                 speed: 0.75,
                 accuracy: 1.0,
-                cost: 0.95,  // $0.0067/min - Free tier: 10K chars/month (~2.5 hours STT, non-commercial use only)
+                cost: 0.95,  // Relative catalog score, carried over from Scribe v2
                 supportManyLanguages: true,
                 supportedLanguages: allLanguages
             ),
-            // Listed after Scribe v2 so v2, the one that streams, stays the
-            // provider's first entry. Upload only: the realtime socket is still
-            // keyed to `elevenLabsRealtimeModel`.
             CloudModel(
-                name: "scribe_v3",
-                displayName: "Scribe v3",
-                description: "ElevenLabs' most accurate model for recorded audio, with 27% fewer word errors than Scribe v2 and better speaker labels. Transcribes after you stop recording; pick Scribe v2 to transcribe while you speak.",
+                name: "scribe_v3_live",
+                displayName: "Scribe v3 Live",
+                description: "Transcribes while you speak using ElevenLabs' latest realtime model. Uses Scribe v3 for recorded files, speaker labels, and upload fallback.",
                 provider: .elevenLabs,
                 speed: 0.75,
                 accuracy: 1.0,
-                cost: 0.95,  // Placeholder - carried over from Scribe v2
+                cost: 0.95,
                 supportManyLanguages: true,
                 supportedLanguages: allLanguages
             ),

@@ -35,7 +35,12 @@ struct VivaModeModelNormalizationTests {
         (input: "stt-async-v4", provider: .soniox, expected: "stt-async-v6"),
         (input: "stt-rt-v4", provider: .soniox, expected: "stt-rt-v6"),
         (input: "stt-rt-v6", provider: .soniox, expected: "stt-rt-v6"),
-        (input: "stt-rt-v5", provider: .openAI, expected: "stt-rt-v5")
+        (input: "stt-rt-v5", provider: .openAI, expected: "stt-rt-v5"),
+        (input: "scribe_v2", provider: .elevenLabs, expected: "scribe_v3_live"),
+        (input: "scribe_v1", provider: .elevenLabs, expected: "scribe_v3_live"),
+        (input: "scribe_v2_realtime", provider: .elevenLabs, expected: "scribe_v3_live"),
+        (input: "scribe_v3", provider: .elevenLabs, expected: "scribe_v3"),
+        (input: "scribe_v2", provider: .openAI, expected: "scribe_v2")
     ])
     func transcriptionModel_normalization(
         input: String,
@@ -83,6 +88,18 @@ struct VivaModeModelNormalizationTests {
         let decoded = try JSONDecoder().decode(VivaMode.self, from: data)
 
         #expect(decoded.transcriptionModel == TranscriptionModelProvider.sonioxRealtimeModel)
+    }
+
+    @Test func decoder_preservesStreamingForLegacyScribeMode() throws {
+        let payload: [String: Any] = [
+            "id": UUID().uuidString,
+            "name": "Legacy Scribe Mode",
+            "transcriptionProvider": "elevenLabs",
+            "transcriptionModel": "scribe_v2",
+            "aiEnhanceEnabled": false
+        ]
+        let decoded = try JSONDecoder().decode(VivaMode.self, from: JSONSerialization.data(withJSONObject: payload))
+        #expect(decoded.transcriptionModel == TranscriptionModelProvider.elevenLabsRealtimeModel)
     }
 
     @Test func decoder_rewritesRetiredAIModelOnDecode() throws {
