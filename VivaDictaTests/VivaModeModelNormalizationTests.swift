@@ -96,6 +96,7 @@ struct VivaModeModelNormalizationTests {
             "name": "Legacy Scribe Mode",
             "transcriptionProvider": "elevenLabs",
             "transcriptionModel": "scribe_v2",
+            "aiModel": "",
             "aiEnhanceEnabled": false
         ]
         let decoded = try JSONDecoder().decode(VivaMode.self, from: JSONSerialization.data(withJSONObject: payload))
