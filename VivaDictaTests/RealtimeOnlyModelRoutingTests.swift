@@ -18,6 +18,7 @@ import Testing
 struct RealtimeOnlyModelRoutingTests {
 
     @Test(arguments: [
+        TranscriptionModelProvider.elevenLabsRealtimeModel,
         TranscriptionModelProvider.cartesiaRealtimeModel,
         TranscriptionModelProvider.geminiLiveRealtimeModel
     ])
@@ -26,11 +27,17 @@ struct RealtimeOnlyModelRoutingTests {
     }
 
     @Test(arguments: [
+        TranscriptionModelProvider.elevenLabsBatchModel,
         TranscriptionModelProvider.cartesiaBatchModel,
         TranscriptionModelProvider.geminiBatchTranscribeModel
     ])
     func batchCounterpartsAreNotStreaming(name: String) {
         #expect(TranscriptionModelProvider.isStreamingModel(name) == false)
+    }
+
+    @Test func scribeLiveMapsToBatchForUploadPath() {
+        #expect(TranscriptionModelProvider.asyncEquivalent(of: TranscriptionModelProvider.elevenLabsRealtimeModel) == TranscriptionModelProvider.elevenLabsBatchModel)
+        #expect(TranscriptionModelProvider.asyncEquivalent(of: TranscriptionModelProvider.elevenLabsBatchModel) == TranscriptionModelProvider.elevenLabsBatchModel)
     }
 
     @Test func inkTwoMapsToInkWhisperForUploadPath() {
@@ -54,6 +61,7 @@ struct RealtimeOnlyModelRoutingTests {
     /// Each realtime entry has to exist in the catalog for the picker to offer
     /// it, and sit under the right provider for key lookup to work.
     @Test(arguments: [
+        (TranscriptionModelProvider.elevenLabsRealtimeModel, TranscriptionModelProvider.elevenLabs),
         (TranscriptionModelProvider.cartesiaRealtimeModel, TranscriptionModelProvider.cartesia),
         (TranscriptionModelProvider.geminiLiveRealtimeModel, TranscriptionModelProvider.gemini)
     ])

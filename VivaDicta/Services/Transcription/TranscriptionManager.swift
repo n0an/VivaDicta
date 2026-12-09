@@ -330,7 +330,7 @@ class TranscriptionManager: Transcriber {
         case .elevenLabs:
             return .elevenLabs(.init(
                 apiKey: try requireAPIKey(model),
-                modelName: model.name,
+                modelName: TranscriptionModelProvider.asyncEquivalent(of: model.name),
                 language: selectedLanguage,
                 isSpeakerDiarizationEnabled: diarizationEnabled
             ))
