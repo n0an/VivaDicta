@@ -810,6 +810,18 @@ struct VivaDictaApp: App {
         "com.tomtom.amigo",             // TomTom Maps & Traffic - tomtom.com serves no AASA for the bundle, no known scheme
         "jp.co.jal.dom",                // Japan Airlines - jal.co.jp serves no AASA, no known scheme
 
+        // Checked 2026-12-12: no custom scheme found, and no universal link
+        // that opens the app at its root.
+        "ai.manus.agents",              // Cue by Manus - cue.im AASA covers /template/*, /s/*, /g/*, /invite/chat/*, /u/* only; no root path
+        "arminproducts.Noema",          // Noema - noemaai.com AASA covers /setup/apply only; no public source, no known scheme
+        "by.depesha",                   // Depesha (Belarus) - no seller site, no AASA, no public source
+        "cn.codeloverme.AgentPhoto",    // Cuebo - no seller site, no AASA, no public source
+        "com.brid.AwesomeNote",         // Awesome Note 2 - App Store notes mention a URL handler but name none; bridworks.com serves no AASA
+        "com.hvosty.app",               // Hvosty - not on the App Store, no AASA, no public source
+        "com.rememberthemilk.mobilertm", // Remember The Milk - no AASA, no URL scheme (RTM forum idea #22647 still asks for one)
+        "com.tiimo.app",                // Tiimo - tiimoapp.com serves no AASA, no public source, no known scheme
+        "ru.tele2.selfcare",            // t2 (Tele2 Russia) - t2.ru serves no AASA, no known scheme
+
         // Share and compose extensions. The surface the user typed into is torn
         // down on return, and the parent app is not where they were.
         "net.whatsapp.WhatsApp.ShareExtension",
@@ -1147,6 +1159,17 @@ struct VivaDictaApp: App {
             "ru.rutube.main": "https://rutube.ru/",                          // Rutube; AASA path / for the bundle, served at the root, not /.well-known
             "run.openbot.mobile": "openbot://",                              // OpenBot.run; Expo scheme in apps/mobile/app.json (nightly-labs/openbot)
 
+            // 2026-12-12. Scheme read from the app's own source, or a universal
+            // link confirmed in the app's AASA file at the root or a catch-all path.
+            "com.appflipkart.flipkart": "https://www.flipkart.com/",         // Flipkart; AASA path * for the bundle
+            "com.base44.ios": "https://app.base44.com/apps",                 // Base44; AASA /apps for the bundle (staticRoute on one team id, /* on the other)
+            "com.booking.BookingApp": "https://www.booking.com/",            // Booking.com; AASA path / for the bundle
+            "com.carriez.flutterHbb": "rustdesk://",                         // RustDesk; CFBundleURLSchemes in flutter/ios/Runner/Info.plist, bundle id in Runner.xcodeproj (rustdesk/rustdesk)
+            "com.gizmolabs.openwhispr": "openwhispr://",                     // OpenWhispr; Expo scheme in openwhispr-mobile/app.base.json (OpenWhispr/openwhispr)
+            "com.google.ios.youtubemusic": "https://music.youtube.com/",     // YouTube Music; AASA path * for the bundle
+            "com.google.whisk": "https://labs.google/flowapp",               // Google Flow; labs.google AASA paths /flowapp and /flowapp/* for the bundle
+            "com.podzi.callrelay": "https://lineferry.com/",                 // LineFerry; AASA path / for the bundle
+
             // 2026-09-27. Weaker: the AASA lists the bundle ID but only for a
             // specific page, or the scheme comes from vendor docs or community
             // lists rather than the plist. A miss costs nothing beyond the
@@ -1191,6 +1214,8 @@ struct VivaDictaApp: App {
             "com.getupnote.ios": "upnote://",                 // UpNote; 2026-11-21, vendor docs (help.getupnote.com x-callback-url endpoints) show only upnote://x-callback-url/... forms; getupnote.com AASA is webcredentials only
             "com.ulyssesapp.mac": "ulysses://",               // Ulysses (universal purchase, this bundle id on iOS too); 2026-11-21, vendor docs (ulysses.app/kb/x-callback-url) show only ulysses://x-callback-url/... forms
             "ru.yandex.mail": "yandexmail://",                // Yandex Mail; 2026-12-05, community: the iOS scheme table of tschoffelen/react-native-email-link (src/ios.js); mail.yandex.ru serves no AASA
+            "com.google.photos": "https://photos.google.com/link/gallery", // Google Photos; 2026-12-12, AASA path /link/gallery, no root path
+            "com.yahoo.Aerogram": "ymail://",                 // Yahoo Mail; 2026-12-12, community: the iOS scheme table of tschoffelen/react-native-email-link (src/ios.js); mail.yahoo.com AASA covers /mrd/* only
             "com.apple.Translate": "translate://"             // the simulator carries only a stub of Translate.app
         ]
 
