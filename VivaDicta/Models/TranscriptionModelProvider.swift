@@ -519,6 +519,30 @@ enum TranscriptionModelProvider: String, Sendable, Codable, CaseIterable, Identi
             ),
 
             CloudModel(
+                name: "cohere-transcribe-2.0",
+                displayName: "Cohere Transcribe 2",
+                description: "Cohere's most accurate speech recognition model (Transcribe 2, 2B) across 14 languages, with automatic language detection. Free trial tier with rate limits.",
+                provider: .cohere,
+                speed: 0.85,
+                accuracy: 0.98,
+                cost: 0.1,
+                supportManyLanguages: true,
+                supportedLanguages: cohereLanguages
+            ),
+
+            CloudModel(
+                name: "cohere-transcribe-2.0-nano",
+                displayName: "Cohere Transcribe 2 Nano",
+                description: "Smaller, faster 450M version of Cohere Transcribe 2 for high-volume workloads, same 14 languages. Free trial tier with rate limits.",
+                provider: .cohere,
+                speed: 0.85,
+                accuracy: 0.98,
+                cost: 0.1,
+                supportManyLanguages: true,
+                supportedLanguages: cohereLanguages
+            ),
+
+            CloudModel(
                 name: "cohere-transcribe-03-2026",
                 displayName: "Cohere Transcribe",
                 description: "Best-in-class accuracy (5.4 WER) across 14 languages. Free trial tier with rate limits, no credit card required",
