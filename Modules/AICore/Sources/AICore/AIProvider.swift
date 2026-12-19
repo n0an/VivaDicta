@@ -590,6 +590,7 @@ public enum AIProvider: String, CaseIterable, Identifiable, Codable, Sendable {
                 "gemini-4-neon",
                 "gemini-4-carbon",
                 "gemini-4-argon",
+                "gemini-helium",
                 "gemini-4-hydrogen",
                 "gemini-3.8-flash",
                 "gemini-3.7-flash",
@@ -627,6 +628,7 @@ public enum AIProvider: String, CaseIterable, Identifiable, Codable, Sendable {
             // gpt-4o / gpt-4.1 families are deprecated/shutting down;
             // legacy selections are mapped forward via `retiredModelReplacements`.
             return [
+                "gpt-6.3-astra",
                 "gpt-6.2-astra",
                 "gpt-6.2-sol",
                 "gpt-6-astra",
