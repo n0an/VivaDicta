@@ -828,6 +828,21 @@ struct VivaDictaApp: App {
         "cz.seznam.email",              // Email.cz (Seznam) - email.cz and email.seznam.cz serve no AASA, seznam.cz AASA lists only the browser
         "de.traderepublic.app",         // Trade Republic - traderepublic.com AASA covers /i/*, /j, /transaction/* and other deep pages only; no root path
 
+        // Checked 2026-12-26: no custom scheme found, and no universal link
+        // that opens the app at its root.
+        "com.google.Antigravity",       // Google Antigravity - antigravity.google serves no AASA, no public source
+        "com.angelakismax.browser",     // Lens browser - lens.maximos.work serves no AASA, no public source
+        "com.hutchison3g.sundae",       // SMARTY - smarty.co.uk AASA covers /magiclink* and /dashboard/... flows only; no root path
+        "com.milo-mode-inc.task-man-ai-ios.prod", // Roma - roma.app AASA covers /s/*, /i/*, /artifacts/*, /lists/* only; no root path
+        "com.qsnotes.ios",              // Quick Sticky Notes Pro - no AASA, no public source
+        "de.mediamarkt.app",            // MediaMarkt Deutschland - mediamarkt.de AASA does not list the bundle
+        "pl.amistad.treespot.gamaGliwice", // Gliwice GAMA - no seller site, no AASA, no public source
+        "com.mariabash.smartdomophone", // not on the App Store, no public source
+        "com.splitactivities.app",      // delisted from the App Store, no public source
+        "fr.forge.app.essai",           // not on the App Store (test build), no public source
+        "fr.forge.app.neuve",           // not on the App Store (test build), no public source
+        "org.reactjs.native.prod.AuReactNativeApp", // generic React Native bundle id, not on the App Store
+
         // Share and compose extensions. The surface the user typed into is torn
         // down on return, and the parent app is not where they were.
         "net.whatsapp.WhatsApp.ShareExtension",
@@ -837,7 +852,8 @@ struct VivaDictaApp: App {
         "com.linear.ios.ShareExtension", // Linear share extension
         "com.apple.MobileSMS.MessagesNotificationExtension", // Messages quick reply from a notification banner
         "co.anysphere.sand.share",      // Grok Bot mobile (co.anysphere.sand) share extension
-        "io.raindrop.ios.share"         // Raindrop.io share extension
+        "io.raindrop.ios.share",        // Raindrop.io share extension
+        "com.culturedcode.ThingsiPhone.ShareExtension" // Things 3 share extension
     ]
 
     /// Host apps whose return URL scheme relaunches them onto a *new* surface
@@ -1178,12 +1194,17 @@ struct VivaDictaApp: App {
 
             // 2026-12-19. Scheme read from the app's own source, or a universal
             // link confirmed in the app's AASA file at the root or a catch-all path.
+            "com.okcupid.app": "https://www.okcupid.com/",                  // OkCupid; AASA path * for the bundle
             "com.ss.iphone.ugc.Ame": "https://www.douyin.com/",              // Douyin; AASA path / for the bundle
             "com.subito.subito": "https://www.subito.it/",                   // Subito.it; AASA path / for the bundle (Apple CDN copy, the origin blocks bots)
             "com.TickTick.task": "https://ticktick.com/webapp",              // TickTick; AASA path /webapp* for the bundle
+            "com.todoist.ios": "https://app.todoist.com/app/today",          // Todoist; AASA path /app/?* for the bundle
             "com.uzairansar.hermesmobile": "hermes-agent://",                // Hermex; CFBundleURLSchemes $(HERMES_URL_SCHEME) in HermesMobile/Resources/Info.plist, set in the pbxproj (uzairansaruzi/hermex)
             "com.valvesoftware.Steam": "https://store.steampowered.com/",    // Steam Mobile; AASA path * for the bundle
             "de.dwins.Financeguru": "https://app.finanzguru.de/",            // Finanzguru; AASA path * for the bundle
+            "io.practicebetter.mobile": "https://app.practicebetter.io/",    // Practice Better; AASA path * for the bundle
+            "me.saffer.sill": "sill://",                                     // Sill; CFBundleURLSchemes in iOSClient/Info.plist (Saffsanity/sill)
+            "org.kde.kdeconnect": "kdeconnect://",                           // KDE Connect; CFBundleURLSchemes in KDE Connect/Info.plist (KDE/kdeconnect-ios)
             "ru.yandex.traffic": "https://maps.yandex.ru/",                  // Yandex Maps; AASA paths * and / for the bundle
 
             // 2026-09-27. Weaker: the AASA lists the bundle ID but only for a
@@ -1233,6 +1254,8 @@ struct VivaDictaApp: App {
             "com.google.photos": "https://photos.google.com/link/gallery", // Google Photos; 2026-12-12, AASA path /link/gallery, no root path
             "com.yahoo.Aerogram": "ymail://",                 // Yahoo Mail; 2026-12-12, community: the iOS scheme table of tschoffelen/react-native-email-link (src/ios.js); mail.yahoo.com AASA covers /mrd/* only
             "fr.free.moncomptefree": "https://www.free.fr/apps/freebox-mon-espace-abonne-mobile-app", // Free (Freebox); 2026-12-19, AASA path /apps/freebox-mon-espace-abonne-mobile-app for the bundle, no root path
+            "com.roblox.robloxmobile": "roblox://",           // Roblox; 2026-12-26, vendor docs (create.roblox.com/docs/production/promotion/deeplinks) show only roblox://placeId=... forms; AASA covers /games/* and /share/* only
+            "ru.aviasales.app": "https://www.aviasales.ru/my", // Aviasales; 2026-12-26, AASA path /my (the profile tab) for the bundle, no root path
             "com.apple.Translate": "translate://"             // the simulator carries only a stub of Translate.app
         ]
 
